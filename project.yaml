@@ -1,0 +1,47 @@
+runtime:
+  device: cuda
+  cpu_threads: 16
+  segment_classify_score_th: 0.75
+  segment_classify_topk: 5
+asr:
+  backend: whisper(small)
+  whisper:
+    compute_type_cuda: int8_float16
+    compute_type_cpu: int8
+    beam_size: 5
+    vad_filter: true
+    word_timestamps: true
+paths:
+  audio_wav: inputs/audio.wav
+  final_video: C:/Users/神代剑/Desktop/自身关系 P5-P10.mp4
+  ocr_pages_clean: work/ocr/ocr_pages_clean.jsonl
+  timeline_render: work/asr/timeline_render.json
+  pages_dir: work/pages
+  ffmpeg_bin: third_party/ffmpeg/ffmpeg.exe
+  book_pdf: C:/Users/神代剑/Downloads/自身关系 关于德国古典哲学奠基的思考与阐释 -- （德）迪特尔·亨利希Archive.pdf
+  video_in: ''
+  audio_in: C:/Users/神代剑/Downloads/自身关系 P5-P10.mp3
+sync:
+  block_words: 10
+  display_thr: 0.65
+  entry_thr: 0.68
+  delta_thr: 0.05
+  target_y_rate: 0.38
+  smooth_transition: 0.2
+  sim_thr: 0.6
+video:
+  width: 1920
+  height: 1080
+  fps: 30
+  audio_bitrate: 192k
+  highlight_fill: 0xD3D3D3@0.05
+  nvenc_preset: p4
+  nvenc_rc: vbr
+  chunk_seconds: 300
+  manual_start_box_enabled: true
+  manual_start_box_ratio: 0.15695894666223478
+  manual_end_box_ratio: 0.0
+align:
+  start_page: 14
+  end_page: 19
+  manual_start_page_required: true
